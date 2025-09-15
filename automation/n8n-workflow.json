@@ -1,0 +1,64 @@
+{
+  "name": "GDrive Invoice -> Validate -> Supabase",
+  "nodes": [
+    {
+      "parameters": {
+        "triggerOn": "file",
+        "fileId": "",
+        "watchFor": "create"
+      },
+      "id": "GDriveTrigger",
+      "name": "Google Drive Trigger",
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Extract mock fields from metadata and validate\nconst file = items[0].json;\nconst invoice_no = file.name?.match(/INV-\d+/)?.[0] || null;\nconst tax_id = 'GST12345';\nconst total_amount = 1000;\nconst status = (invoice_no && tax_id && total_amount) ? 'compliant' : 'non-compliant';\nreturn [{ json: { file_name: file.name, invoice_no, tax_id, total_amount, status } }];"
+      },
+      "id": "Code",
+      "name": "Validate Fields",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "table": "invoices",
+        "columns": "file_name,invoice_no,tax_id,total_amount,status",
+        "additionalFields": {}
+      },
+      "id": "Supabase",
+      "name": "Supabase Insert",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [780, 300]
+    }
+  ],
+  "connections": {
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Validate Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Fields": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

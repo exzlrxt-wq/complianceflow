@@ -1,0 +1,14 @@
+{
+  "/blog/page": "app/blog/page.js",
+  "/services/page": "app/services/page.js",
+  "/about/page": "app/about/page.js",
+  "/page": "app/page.js",
+  "/faq/page": "app/faq/page.js",
+  "/login/page": "app/login/page.js",
+  "/signup/page": "app/signup/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/dashboard/gst/page": "app/dashboard/gst/page.js",
+  "/dashboard/vendor/page": "app/dashboard/vendor/page.js",
+  "/dashboard/invoice/page": "app/dashboard/invoice/page.js",
+  "/dashboard/audit/page": "app/dashboard/audit/page.js"
+}
